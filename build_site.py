@@ -31,7 +31,8 @@ SERVICES = [("Website development", "Premium websites and landing pages, designe
             ("CRM development", "Custom CRMs that track every lead and customer."),
             ("Sanity CMS integration", "Edit your own site without touching code."),
             ("Business automation", "Follow-ups, notifications and workflows that run on their own."),
-            ("Custom web apps", "Portals, booking systems and platforms.")]
+            ("Custom web apps", "Portals, booking systems and platforms."),
+            ("App development", "Mobile apps for customers and teams.")]
 ORG = SITE + '/#org'
 graph = [
   {"@type": ["Organization", "ProfessionalService"], "@id": ORG, "name": "BeT Agency Co.", "alternateName": ["BET Agency", "BeT Agency"],

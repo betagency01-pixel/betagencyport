@@ -14,6 +14,7 @@ export function GET(req) {
 - Sanity CMS integration: so teams can edit their own site without code.
 - Business automation: follow-ups, notifications and workflows that run on their own.
 - Custom web apps: portals, booking systems and platforms.
+- App development: mobile apps for customers and teams.
 
 ## How we work
 - Conversation first: before any quote we learn the business, its audience, its vision and where it wants to be.
