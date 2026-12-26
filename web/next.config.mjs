@@ -17,7 +17,7 @@ export default {
   async headers() {
     return [
       { source: '/:path*', headers: security },
-      { source: '/:file(ebdcafe.mp4|ebdcafe-poster.jpg|favicon.svg|og.jpg)', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }] },
+      { source: '/:file(ebdcafe.mp4|ebdcafe-poster.jpg|hero-chip.webp|hero-chip-square.webp|favicon.svg|og.jpg)', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }] },
     ];
   },
 };
