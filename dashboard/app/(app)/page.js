@@ -40,6 +40,7 @@ export default async function Overview({ searchParams }) {
   const interest = await q(`select label, sum(n)::int n from (
         select case data->>'service' when 'Website Development' then 'Website' when 'CRM Development' then 'CRM'
           when 'CMS Integration' then 'Sanity CMS' when 'Business Automation' then 'Automation' when 'Custom Digital Solutions' then 'Custom web app'
+          when 'App Development' then 'Mobile app'
           else data->>'service' end label, count(distinct session_id) n from events where name = 'card_flip' and created_at >= $1 group by 1
         union all select unnest(services), count(*) from enquiries where created_at >= $1 group by 1) t
       where label is not null group by 1 order by 2 desc limit 8`, [S]);
