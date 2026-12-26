@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Playfair+Display:wght@700;900&family=Space+Mono:wght@400;700&display=swap">
-<meta name="theme-color" content="#3B2BFF">
+<meta name="theme-color" content="#0C3B2C">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BeT Agency Co.">
 <meta property="og:title" content="BeT Agency Co. | You can always bet on us">
@@ -40,9 +40,12 @@
   --ivory:#FBF8F1;
   --gold:#C9A25C;
   --card-red:#B3122E;
-  --hero-bg:#3B2BFF;
-  --hero-fg:#F3F0FF;
-  --pop:#FFE14A;
+  /* hero: a felt table under a lamp. lamp = lit felt, bg = felt, edge = felt in shadow */
+  --hero-lamp:#1D7553;
+  --hero-bg:#0C3B2C;
+  --hero-edge:#06231A;
+  --hero-fg:#F7F1E1;
+  --pop:#F2BE4B;
   --glow1:#FF3D8B;
   --glow2:#22DFA0;
 
@@ -88,7 +91,8 @@ p{margin:0}
 .nav ul a:hover{opacity:1}
 .nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
 .nav .cta-s{display:inline-flex;align-items:center;gap:8px;background:var(--paper);color:var(--ink);border:0;border-radius:999px;padding:11px 20px;font-weight:600;font-size:14px;text-decoration:none;transition:background .25s,transform .25s}
-.nav .cta-s:hover{background:var(--pop)}
+.nav:not(.scrolled):not(.open) .cta-s{background:var(--hero-fg);color:var(--hero-bg)}
+.nav .cta-s:hover,.nav:not(.scrolled):not(.open) .cta-s:hover{background:var(--pop);color:var(--ink)}
 .nav .cta-s i{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px rgba(34,223,160,.25)}
 .menu-btn{display:none;margin-left:auto;background:transparent;color:inherit;border:1px solid currentColor;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px}
 
@@ -100,9 +104,9 @@ p{margin:0}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;overflow:hidden;background:var(--hero-bg);color:var(--hero-fg);transition:background .6s,color .6s}
-.hero::before{content:"";position:absolute;inset:-10%;pointer-events:none;opacity:.55;filter:blur(50px);
-  background:radial-gradient(30% 40% at 88% 16%,var(--glow1) 0,transparent 70%),radial-gradient(34% 44% at 2% 104%,var(--glow2) 0,transparent 70%);transition:background .6s}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(currentColor 1px,transparent 1.4px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 95%);mask-image:linear-gradient(180deg,#000 30%,transparent 95%)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(52% 68% at 74% 50%,var(--hero-lamp) 0,transparent 100%),radial-gradient(95% 115% at 66% 45%,transparent 45%,var(--hero-edge) 100%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;background-image:radial-gradient(currentColor 1px,transparent 1.4px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 95%);mask-image:linear-gradient(180deg,#000 30%,transparent 95%)}
 .hero .wrap{position:relative;z-index:2;padding-block:calc(clamp(40px,6vw,72px) + 80px) clamp(64px,7vw,96px);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;align-items:center}
 .hero h1{font-family:var(--f-display);font-weight:900;font-size:clamp(38px,5.4vw,78px);line-height:.98;letter-spacing:-.045em}
 .rotator{display:inline-grid;vertical-align:bottom;color:var(--pop);transition:color .6s}
@@ -123,7 +127,7 @@ p{margin:0}
 button.hint:hover b{text-decoration:underline;text-underline-offset:3px}
 .hint .ic{width:22px;height:22px;border-radius:50%;flex:none;border:1.5px solid currentColor}
 .hint .ic.coin-i{background:radial-gradient(circle,var(--ink) 0 38%,var(--pop) 40%);transition:background .6s}
-.hint .ic.chip-i{background:radial-gradient(circle,var(--pink) 0 44%,var(--ink) 46% 52%,transparent 54%),repeating-conic-gradient(var(--pink) 0 30deg,var(--white) 30deg 60deg)}
+.hint .ic.chip-i{background:radial-gradient(circle,#E5595C 0 44%,var(--ink) 46% 52%,transparent 54%),repeating-conic-gradient(#E5595C 0 30deg,var(--white) 30deg 60deg)}
 .sw{display:flex;gap:7px;margin-left:2px}
 .sw button{width:22px;height:22px;border-radius:50%;border:0;padding:0;background:conic-gradient(var(--a) 0 50%,var(--b) 50% 100%);box-shadow:0 0 0 1.5px var(--ink);transition:transform .2s,box-shadow .2s}
 .sw button:hover{transform:scale(1.15)}
@@ -228,7 +232,7 @@ button.hint:hover b{text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- GLOBAL CHIPS ---------- */
 #chipLayer{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:45;overflow:hidden}
-.chip{position:absolute;left:0;top:0;width:var(--cs,88px);height:var(--cs,88px);pointer-events:auto;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform}
+.chip{--white:#FBF5E6;position:absolute;left:0;top:0;width:var(--cs,88px);height:var(--cs,88px);pointer-events:auto;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform}
 .chip:active{cursor:grabbing}
 .chip .face-c{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:900;font-size:14px;letter-spacing:-.02em;color:var(--ink);
   background:radial-gradient(circle,var(--c) 0 50%,var(--ink) 51% 54%,transparent 55%),repeating-conic-gradient(var(--c) 0 20deg,var(--white) 20deg 40deg);
@@ -236,12 +240,12 @@ button.hint:hover b{text-decoration:underline;text-underline-offset:3px}
 .chip.dragging .face-c{animation:none;box-shadow:12px 16px 0 rgba(20,17,31,.55)}
 
 /* ---------- MARQUEE ---------- */
-.marquee{background:var(--lemon);border-block:3px solid var(--ink);overflow:hidden;transform:rotate(-1.4deg);margin:-14px -20px 0;position:relative;z-index:4}
+.marquee{background:var(--pop);transition:background .6s;border-block:3px solid var(--ink);overflow:hidden;transform:rotate(-1.4deg);margin:min(-14px,-1.6vw) -20px 0;position:relative;z-index:4}
 .marquee.alt{background:var(--pink);transform:rotate(1deg);margin-top:-10px;color:var(--paper)}
 .marquee .track{display:flex;width:max-content;animation:slide 32s linear infinite}
 .marquee.alt .track{animation-direction:reverse;animation-duration:40s}
 .marquee span{font-family:var(--f-display);font-weight:900;font-size:clamp(20px,3vw,34px);letter-spacing:-.02em;padding:12px 0;white-space:nowrap;display:flex;align-items:center}
-.marquee span::after{content:"✦";margin:0 28px;color:var(--cobalt)}
+.marquee span::after{content:"✦";margin:0 28px;color:var(--hero-bg)}
 .marquee.alt span::after{color:var(--lemon)}
 .marquee:hover .track{animation-play-state:paused}
 
@@ -482,7 +486,7 @@ main{overflow-x:clip}
 
 /* floating enquiry button */
 .fab{position:fixed;right:calc(env(safe-area-inset-right,0px) + 20px);bottom:calc(env(safe-area-inset-bottom,0px) + 20px);z-index:65;display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;transition:opacity .3s,transform .3s}
-.fab .pill{background:var(--lemon);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px;box-shadow:3px 3px 0 var(--ink);transition:transform .25s}
+.fab .pill{background:var(--pop);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px;box-shadow:3px 3px 0 var(--ink);transition:transform .25s}
 .fab .coin-b{position:relative;width:60px;height:60px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;box-shadow:3px 3px 0 var(--ink);
   background:radial-gradient(circle,var(--ink) 0 52%,var(--paper) 53% 56%,transparent 57%),repeating-conic-gradient(var(--pink) 0 20deg,var(--white) 20deg 40deg)}
 .fab .coin-b b{font-family:var(--f-logo);font-weight:900;font-size:17px;color:var(--white);letter-spacing:-.04em;transition:transform .6s}
@@ -562,6 +566,7 @@ footer .wrap{padding-block:72px 32px}
 @media (max-width:860px){
   .hero .wrap{grid-template-columns:minmax(0,1fr)}
   .stage-h{height:440px}
+  .hero::before{background:radial-gradient(120% 42% at 50% 78%,var(--hero-lamp) 0,transparent 100%),linear-gradient(180deg,var(--hero-edge),transparent 60%)}
   .trio,.mani .intro{grid-template-columns:minmax(0,1fr)}
   .pc + .pc{border-left:0;border-top:1px solid rgba(243,240,255,.12)}
   .pc{min-height:340px}
@@ -1132,20 +1137,21 @@ html.ck-open .fab{opacity:0;pointer-events:none}
 
   /* colour vibes */
   const vibes = [
-    // name, background, text, pop, glow 1, glow 2
-    ['Cobalt','#3B2BFF','#F3F0FF','#FFE14A','#FF3D8B','#22DFA0'],
-    ['Bubblegum','#FF3D8B','#14111F','#FFE14A','#FFE14A','#3B2BFF'],
-    ['Lemon','#FFE14A','#14111F','#FF3D8B','#FF6B2C','#22DFA0'],
-    ['Mint','#22DFA0','#14111F','#3B2BFF','#FFE14A','#3B2BFF'],
-    ['Tangerine','#FF6B2C','#14111F','#FFE14A','#FF3D8B','#FFE14A'],
-    ['Midnight','#14111F','#F3F0FF','#FF3D8B','#FF3D8B','#3B2BFF']
+    // name, lamp, background, edge, text, pop, glow 1, glow 2
+    ['Felt','#1D7553','#0C3B2C','#06231A','#F7F1E1','#F2BE4B','#FF3D8B','#22DFA0'],
+    ['Midnight','#3C42A6','#181B4D','#0B0C2A','#F3F0FF','#FFD25E','#FF3D8B','#3B2BFF'],
+    ['Oxblood','#942A3C','#4F1121','#2B0711','#FBEFE6','#F5C58C','#FF3D8B','#FF6B2C'],
+    ['Plum','#713B7C','#381B43','#1C0C24','#F8EEF7','#FF9EBB','#FF3D8B','#3B2BFF'],
+    ['Walnut','#8C5633','#44260F','#231206','#FBF1E3','#8FD6B4','#FF6B2C','#22DFA0'],
+    ['Ivory','#FFFCF3','#EFE7D5','#DDD1B8','#14111F','#E8573F','#FF6B2C','#22DFA0']
   ];
   const sw = $('#swatches'); let vi = 0;
-  sw.innerHTML = vibes.map((v,i) => `<button type="button" aria-label="${v[0]} theme" aria-pressed="${i===0}" style="--a:${v[1]};--b:${v[3]}"></button>`).join('');
+  sw.innerHTML = vibes.map((v,i) => `<button type="button" aria-label="${v[0]} theme" aria-pressed="${i===0}" style="--a:${v[2]};--b:${v[5]}"></button>`).join('');
   function setVibe(i){
     if (i !== vi) track('vibe_change', { vibe: vibes[i][0] }, true);
-    vi = i; const [, bg, fg, pop, g1, g2] = vibes[i], st = document.documentElement.style;
-    st.setProperty('--hero-bg', bg); st.setProperty('--hero-fg', fg); st.setProperty('--pop', pop);
+    vi = i; const [, lamp, bg, edge, fg, pop, g1, g2] = vibes[i], st = document.documentElement.style;
+    st.setProperty('--hero-lamp', lamp); st.setProperty('--hero-bg', bg); st.setProperty('--hero-edge', edge);
+    st.setProperty('--hero-fg', fg); st.setProperty('--pop', pop);
     st.setProperty('--glow1', g1); st.setProperty('--glow2', g2);
     $$('button', sw).forEach((b, k) => b.setAttribute('aria-pressed', k === i));
   }
@@ -1165,7 +1171,7 @@ html.ck-open .fab{opacity:0;pointer-events:none}
   /* chips you can throw anywhere on the page */
   const layer = document.createElement('div'); layer.id = 'chipLayer'; layer.setAttribute('aria-hidden','true');
   document.body.appendChild(layer);
-  const chipDefs = [['WEB','var(--pink)',.0,.52,-8],['CRM','var(--mint)',.98,.14,6],['CMS','var(--lemon)',.06,.94,-4],['AUTO','var(--tang)',.94,.88,10],['APPS','var(--white)',.62,.0,0]];
+  const chipDefs = [['WEB','#E5595C',.0,.52,-8],['CRM','#86D6B4',.98,.14,6],['CMS','#F2BE4B',.06,.94,-4],['AUTO','#86AEEB',.94,.88,10],['APPS','#FBF5E6',.62,.0,0]];
   let W = 0, H = 0;
   function sizeLayer(){ layer.style.height = '0px'; W = document.documentElement.clientWidth; H = document.documentElement.scrollHeight; layer.style.height = H + 'px'; }
   sizeLayer();
