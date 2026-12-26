@@ -491,6 +491,78 @@ main{overflow-x:clip}
 .fab:hover .coin-b b{transform:rotate(360deg)}
 .fab.gone{opacity:0;pointer-events:none;transform:translateY(20px)}
 
+/* ---------- FOUNDERS ---------- */
+.founders{background:var(--paper)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,40px)}
+.fcard{--suit:var(--cobalt);--on:var(--white);display:flex;flex-direction:column;background:var(--white);border:3px solid var(--ink);border-radius:26px;box-shadow:8px 10px 0 var(--ink);overflow:hidden}
+.fcard.f-q{--suit:var(--pink);--on:var(--ink)}
+.f-art{--ph:min(48%,252px);position:relative;height:372px;display:flex;align-items:center;gap:clamp(14px,2.4vw,30px);padding:0 clamp(18px,2.6vw,34px);background:var(--suit);color:var(--on);border-bottom:3px solid var(--ink);overflow:hidden}
+.f-bg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;opacity:.28}
+.f-pic{position:relative;flex:0 0 var(--ph);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.f-pic img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--ink)}
+.f-side{position:relative;flex:1;min-width:0;align-self:stretch}
+/* Allan: player card and a kick-ups game */
+.f-k .f-pic{transform:rotate(-3deg);background:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:8px 8px 0;box-shadow:6px 7px 0 var(--ink)}
+.f-k .f-pic img{border-radius:9px}
+.f-k .fcard-hud{display:flex;align-items:center;justify-content:space-between;padding:8px 4px;color:var(--paper);font:700 12px/1 var(--f-mono)}
+.fcard-hud .lv{display:flex;gap:4px}
+.fcard-hud .lv svg{width:14px;height:12px;fill:var(--pink)}
+.f-k:hover .f-pic{transform:rotate(0deg) scale(1.02)}
+.pad{position:absolute;right:0;bottom:20px;width:min(100%,150px);height:auto;transform:rotate(8deg)}
+.k-score{position:absolute;left:0;right:0;top:24px;font-size:14px;font-weight:600;line-height:1.3}
+.k-score b{display:block;font-family:var(--f-display);font-weight:900;font-size:clamp(36px,4vw,52px);line-height:1;letter-spacing:-.04em;color:var(--lemon);margin-bottom:6px}
+.ball{position:absolute;left:50%;bottom:112px;width:68px;height:68px;margin-left:-34px;padding:0;border:0;border-radius:50%;background:none;touch-action:manipulation;z-index:2}
+.ball svg{display:block;width:100%;height:100%;overflow:visible}
+/* Bhavana: polaroid, a pile of books and thoughts that never end */
+.f-q .f-art{flex-direction:row-reverse}
+.f-q .f-pic{transform:rotate(3deg);background:var(--white);border:3px solid var(--ink);padding:9px 9px 34px;box-shadow:6px 7px 0 var(--ink)}
+.f-q .f-pic::before{content:"";position:absolute;z-index:1;left:50%;top:-14px;width:84px;height:24px;margin-left:-42px;background:var(--lemon);opacity:.92;transform:rotate(-4deg)}
+.f-q:hover .f-pic{transform:rotate(0deg) scale(1.02)}
+.think{position:absolute;left:0;right:0;top:26px;min-height:124px;padding:14px 16px;border:3px solid var(--ink);border-radius:26px;background:var(--white);color:var(--ink);text-align:left;box-shadow:4px 5px 0 var(--ink);touch-action:manipulation;transition:transform .2s}
+.think:hover{transform:translateY(-2px)}
+.think::before,.think::after{content:"";position:absolute;border:3px solid var(--ink);border-radius:50%;background:var(--white)}
+.think::before{width:20px;height:20px;right:22px;bottom:-28px}
+.think::after{width:12px;height:12px;right:6px;bottom:-44px}
+.think small{display:block;font-size:12px;font-weight:600;line-height:1.3;color:var(--muted)}
+.think b{display:block;margin-top:5px;font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:clamp(19px,1.75vw,24px);line-height:1.1}
+.think.pop b{animation:thought .4s cubic-bezier(.3,1.4,.5,1)}
+@keyframes thought{from{opacity:0;transform:translateY(8px) scale(.96)}}
+.books{position:absolute;left:0;bottom:0;width:min(100%,190px);height:auto}
+.f-name{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;width:100%}
+.f-name .rank{flex:none;margin-bottom:-30px;align-items:center;color:var(--suit)}
+.nb{white-space:nowrap}
+.f-body{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:clamp(24px,3vw,36px)}
+.f-body h3{font-family:var(--f-display);font-weight:900;font-size:clamp(24px,2.5vw,34px);line-height:1.05;letter-spacing:-.035em}
+.f-role{margin-top:10px;font-weight:600;font-size:15px;color:var(--muted)}
+.f-hook{margin-top:20px;font-family:var(--f-serif);font-style:italic;font-size:clamp(23px,2vw,27px);line-height:1.15}
+.f-body .tx{margin-top:14px;color:#3d3854;font-size:16.5px;line-height:1.6}
+.f-quip{width:100%;margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line);font-weight:600;font-size:16.5px;line-height:1.45}
+.f-quip b{display:block;font-weight:600;font-size:14px;color:var(--muted);margin-bottom:2px}
+.f-body .btn{margin-top:24px;padding:11px 20px;font-size:15px}
+.f-tag{margin-top:clamp(56px,7vw,88px);text-align:center;font-family:var(--f-serif);font-style:italic;font-size:clamp(32px,4.4vw,60px);line-height:1.1;text-wrap:balance}
+.f-tag b{font-weight:400;background:linear-gradient(transparent 62%,var(--lemon) 62%);padding:0 .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* ---------- ORIGIN STORY ---------- */
+.origin{background:var(--lemon);border-top:3px solid var(--ink)}
+.origin .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}
+.origin .pre{font-family:var(--f-serif);font-style:italic;font-size:clamp(23px,2.2vw,30px);line-height:1.15}
+.origin h2{font-family:var(--f-display);font-weight:900;font-size:clamp(32px,4.6vw,62px);line-height:1.02;letter-spacing:-.035em;margin-top:14px}
+.o-tx{display:grid;gap:18px;font-size:clamp(17px,1.4vw,19px);line-height:1.6}
+.o-end{grid-column:1/-1;border-top:3px solid var(--ink);padding-top:clamp(28px,4vw,44px)}
+.o-end p:first-child{font-family:var(--f-display);font-weight:900;font-size:clamp(23px,3vw,40px);line-height:1.15;letter-spacing:-.03em;max-width:24em;text-wrap:balance}
+.o-end .serif{margin-top:18px;font-size:clamp(28px,3vw,42px);line-height:1.1}
+@media (max-width:860px){.duo,.origin .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:620px){
+  .fcard{box-shadow:5px 6px 0 var(--ink)}
+  .f-art{height:310px}
+  .f-tag b{display:block;width:fit-content;margin:.1em auto 0}
+  .f-k .fcard-hud{font-size:10px;padding-inline:2px;white-space:nowrap}
+  .fcard-hud .lv{gap:3px}
+  .fcard-hud .lv svg{width:11px;height:10px}
+  .think{padding:12px;border-radius:20px}
+  .ball{width:58px;height:58px;margin-left:-29px;bottom:92px}
+}
+
 /* ---------- FOOTER ---------- */
 footer{background:var(--night);color:var(--paper);overflow:hidden}
 footer .wrap{padding-block:72px 32px}
@@ -931,6 +1003,74 @@ html.ck-open .fab{opacity:0;pointer-events:none}
     </div>
   </div>
 </section>
+<!-- FOUNDERS -->
+<section class="sec founders" id="founders" aria-labelledby="foundersTitle">
+  <div class="wrap">
+    <div class="head"><h2 id="foundersTitle">Meet the brains <span class="serif">behind the madness.</span></h2></div>
+    <div class="duo">
+      <article class="fcard f-k">
+        <div class="f-art">
+          <svg class="f-bg" viewBox="0 0 580 372" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M290 0V372M0 86H92V286H0M580 86H488V286H580"/><circle cx="290" cy="186" r="84"/></svg>
+          <div class="f-pic"><img src="/founder-allan.jpg" width="420" height="525" loading="lazy" alt="Allan Roy, Founder of BET Agency"><div class="fcard-hud" aria-hidden="true"><span>PLAYER 1</span><span class="lv"><svg viewBox="0 0 7 6"><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/></svg><svg viewBox="0 0 7 6"><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/></svg><svg viewBox="0 0 7 6"><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/></svg></span></div></div>
+          <div class="f-side" id="kick">
+            <p class="k-score"><b id="kickN">0</b><span id="kickT">Tap the ball. Keep it up.</span></p>
+            <button type="button" class="ball" id="ball" aria-label="Kick the ball"><svg viewBox="0 0 68 68" aria-hidden="true"><defs><clipPath id="bclip"><circle cx="34" cy="34" r="31"/></clipPath></defs><circle cx="34" cy="34" r="32" fill="#fff" stroke="#14111F" stroke-width="3"/><g clip-path="url(#bclip)" fill="#14111F" stroke="#14111F" stroke-width="2.5" stroke-linejoin="round"><path d="M34 22L45.4 30.300L41 43.700H27L22.600 30.300Z"/><path d="M34 22V11M45.4 30.300L56 26.500M41 43.700L47.500 53M27 43.700L20.500 53M22.600 30.300L12 26.5" fill="none"/><path d="M26 2H42L34 11ZM66 20L56 26.500L62 40L70 38ZM47.500 53L42 66L56 62L58 51ZM20.500 53L26 66L12 62L10 51ZM2 20L12 26.500L6 40L-2 38Z"/></g></svg></button>
+            <svg class="pad" viewBox="0 0 150 92" aria-hidden="true"><path d="M42 6H108C134 6 146 40 146 64C146 84 128 92 116 78L104 64H46L34 78C22 92 4 84 4 64C4 40 16 6 42 6Z" fill="#FFE14A" stroke="#14111F" stroke-width="4" stroke-linejoin="round"/><path d="M38 22h10v9h9v10h-9v9H38v-9h-9V31h9z" fill="#14111F"/><g stroke="#14111F" stroke-width="3"><circle cx="108" cy="24" r="6.5" fill="#FF3D8B"/><circle cx="108" cy="48" r="6.5" fill="#22DFA0"/><circle cx="96" cy="36" r="6.5" fill="#fff"/><circle cx="120" cy="36" r="6.5" fill="#FF6B2C"/></g></svg>
+          </div>
+        </div>
+        <div class="f-body">
+          <div class="f-name"><h3>Allan Roy</h3><span class="rank" aria-hidden="true">K<svg viewBox="0 0 100 100"><use href="#sp"/></svg></span></div>
+          <p class="f-role">Founder &amp; Full-Stack Developer</p>
+          <p class="f-hook">The guy who sees a website and immediately thinks, "I could build that. But better."</p>
+          <p class="tx">Allan is the brains behind BET Agency — a developer, designer, problem-solver, and professional enthusiast of turning random ideas into actual products.</p>
+          <p class="tx">From late-night coding sessions to obsessing over tiny UI details nobody asked about, he's always building something. If he's not coding, he's probably planning his next big idea or wondering why something that worked five minutes ago suddenly doesn't.</p>
+          <p class="f-quip"><b>His philosophy:</b>Why just have an idea when you can spend 3 AM building it?</p>
+        </div>
+      </article>
+      <article class="fcard f-q">
+        <div class="f-art">
+          <svg class="f-bg" viewBox="0 0 580 372" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34H580M0 68H580M0 102H580M0 136H580M0 170H580M0 204H580M0 238H580M0 272H580M0 306H580M0 340H580"/></svg>
+          <div class="f-pic"><img src="/founder-bhavana.jpg" width="320" height="400" loading="lazy" alt="Inguva Chinmaya Bhavana, Co-Founder of BET Agency"></div>
+          <div class="f-side">
+            <button type="button" class="think" id="think"><small>Thought <span id="thN">1</span> of 47</small><b id="thT" aria-live="polite">What should we do next?</b></button>
+            <svg class="books" viewBox="0 0 190 100" aria-hidden="true" font-family="Instrument Sans,sans-serif" font-weight="700" font-size="13"><rect x="24" y="8" width="132" height="30" rx="4" fill="#FFE14A" stroke="#14111F" stroke-width="3"/><path d="M36 8v30M144 8v30" stroke="#14111F" stroke-width="2"/><text x="90.0" y="28" text-anchor="middle" fill="#14111F">What if?</text><rect x="8" y="38" width="164" height="30" rx="4" fill="#3B2BFF" stroke="#14111F" stroke-width="3"/><path d="M20 38v30M160 38v30" stroke="#14111F" stroke-width="2"/><text x="90.0" y="58" text-anchor="middle" fill="#fff">But what if not?</text><rect x="18" y="68" width="154" height="30" rx="4" fill="#22DFA0" stroke="#14111F" stroke-width="3"/><path d="M30 68v30M160 68v30" stroke="#14111F" stroke-width="2"/><text x="95.0" y="88" text-anchor="middle" fill="#14111F">Plans B to Z</text></svg>
+          </div>
+        </div>
+        <div class="f-body">
+          <div class="f-name"><h3>Inguva Chinmaya Bhavana</h3><span class="rank" aria-hidden="true">Q<svg viewBox="0 0 100 100"><use href="#he"/></svg></span></div>
+          <p class="f-role">Co-Founder</p>
+          <p class="f-hook">The official overthinking department of BET Agency.</p>
+          <p class="tx">Bhavana can turn a simple "What should we do next?" into a <span class="nb">47-step</span> thought process, three alternative strategies, and an entirely new business idea.</p>
+          <p class="tx">A thinker, planner, and someone who somehow manages to think about things that haven't even happened yet. She brings fresh perspectives, big ideas, and just the right amount of chaos to the team.</p>
+          <p class="f-quip"><b>Her superpower:</b>Finding 100 things to think about in a situation that requires exactly zero.</p>
+          <a class="btn" href="https://www.linkedin.com/in/bhavana1700/" target="_blank" rel="noopener" aria-label="Connect with Bhavana on LinkedIn">Connect on LinkedIn ↗</a>
+        </div>
+      </article>
+    </div>
+    <p class="f-tag">One builds it. One overthinks it. <b>Together, we make it happen.</b></p>
+  </div>
+</section>
+
+<!-- ORIGIN STORY -->
+<section class="sec origin" id="story" aria-labelledby="storyTitle">
+  <div class="wrap">
+    <div>
+      <p class="pre">And how did this whole thing even start?</p>
+      <h2 id="storyTitle">From school thoughts to building something real.</h2>
+    </div>
+    <div class="o-tx">
+      <p>It started with conversations, random ideas, and the classic school-time question: "What if we actually built something of our own?"</p>
+      <p>One idea led to another. Then came the brainstorming, the overthinking, the endless discussions, and eventually the decision to stop just talking about it and start building.</p>
+      <p>Allan brought the development obsession. Bhavana brought the ideas, perspectives, and enough overthinking to keep the entire operation running.</p>
+      <p>Somehow, between all the crazy plans and ambitious conversations, BET Agency happened.</p>
+      <p>We're still figuring things out, still experimenting, and definitely still overthinking. But one thing hasn't changed: we love building things that actually mean something.</p>
+    </div>
+    <div class="o-end">
+      <p>No investors. No master plan. Just two minds, one crazy idea, and the courage to start.</p>
+      <p class="serif">And honestly? We're just getting started.</p>
+    </div>
+  </div>
+</section>
 </main>
 
 <!-- FOOTER -->
@@ -942,7 +1082,7 @@ html.ck-open .fab{opacity:0;pointer-events:none}
         <button type="button" class="btn" data-enquire style="margin-top:24px">Start a project →</button>
       </div>
       <div><h4>Studio</h4>
-        <ul><li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#about">Why us</a></li><li><a href="#process">Process</a></li></ul></div>
+        <ul><li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#about">Why us</a></li><li><a href="#process">Process</a></li><li><a href="#founders">Founders</a></li></ul></div>
       <div><h4>Say hello</h4>
         <ul><li class="mail"><span id="mailTxt">bet.agency01@gmail.com</span><button type="button" class="copy" id="copyMail">Copy</button></li><li><a href="https://www.instagram.com/betagency.co/" target="_blank" rel="noopener">Instagram ↗ <span class="handle">@betagency.co</span></a></li></ul></div>
     </div>
@@ -1238,6 +1378,41 @@ html.ck-open .fab{opacity:0;pointer-events:none}
     tio.observe(thread);
   } else thread.classList.add('in');
 
+  /* founders: keep Allan's ball in the air */
+  const ball = $('#ball'), kickN = $('#kickN'), kickT = $('#kickT');
+  let bY = 0, bV = 0, bR = 0, kicks = 0, best = 0, bRun = false, bLast = 0;
+  const ballRoom = () => Math.max(40, ball.offsetTop - $('.k-score').offsetTop - $('.k-score').offsetHeight - 4);
+  function ballStep(t){
+    const dt = Math.min((t - bLast) / 1000, .04); bLast = t;
+    bV += 380 * dt; bY += bV * dt; bR += 200 * dt;
+    const top = -ballRoom();
+    if (bY < top){ bY = top; bV = Math.abs(bV) * .3; }
+    if (bY >= 0){
+      bY = 0; bRun = false;
+      kickT.textContent = kicks < 2 ? 'Dropped it. Go again.' : 'Dropped it. Your best: ' + best + '.';
+      kicks = 0;
+    }
+    ball.style.transform = `translateY(${bY}px) rotate(${bR}deg)`;
+    if (bRun) requestAnimationFrame(ballStep);
+  }
+  ball.addEventListener('click', () => {
+    kicks++; best = Math.max(best, kicks); kickN.textContent = kicks;
+    kickT.textContent = kicks === 1 ? 'Again, before it lands.' : 'Kick-ups. Keep going.';
+    if (reduce) return;
+    bV = -Math.sqrt(2 * 380 * ballRoom());
+    if (!bRun){ bRun = true; bLast = performance.now(); requestAnimationFrame(ballStep); }
+  });
+
+  /* founders: Bhavana's thoughts, one tap at a time */
+  const think = $('#think'), thN = $('#thN'), thT = $('#thT');
+  const thoughts = ['What should we do next?', 'Okay, but what if it rains?', 'Did I reply, or only think I did?', 'What did that full stop mean?', 'One more chapter, then sleep.', 'What if the plan needs a plan?', 'Is it too quiet today?', 'New business idea. Again.'];
+  let th = 0;
+  think.addEventListener('click', () => {
+    th = (th + 1) % 47; thN.textContent = th + 1;
+    thT.textContent = th === 46 ? "Never mind. It's fine." : thoughts[th % thoughts.length];
+    think.classList.remove('pop'); void think.offsetWidth; think.classList.add('pop');
+  });
+
   /* ---------- enquiry window ---------- */
   const modal = $('#enq'), form = $('#enqForm'), fab = $('#fab');
   const panes = $$('.pane', form), dots = $$('#dots i'), go = $('#go'), back = $('#back'), err = $('#err');
@@ -1464,7 +1639,7 @@ html.ck-open .fab{opacity:0;pointer-events:none}
   $$('a[href*="instagram.com"]').forEach(a => a.addEventListener('click', () => track('instagram_click', null, true)));
   $$('[data-enquire]').forEach(b => b.addEventListener('click', () => track('cta_click', { label: (b.getAttribute('aria-label') || b.textContent).replace(/[→↗]/g, '').trim().slice(0, 40) })));
   if ('IntersectionObserver' in window){
-    const names = { hero:'Hero', services:'Services', work:'Work', mani:'What we build', about:'Conversation first', process:'Process', stack:'Stack builder', faq:'FAQ', enquire:'Enquiry band' };
+    const names = { hero:'Hero', services:'Services', work:'Work', mani:'What we build', about:'Conversation first', process:'Process', stack:'Stack builder', faq:'FAQ', enquire:'Enquiry band', founders:'Founders', story:'Our story' };
     const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ track('section_view', { section: names[e.target.id] || e.target.id }, true); sio.unobserve(e.target); } }), { threshold: .35 });
     Object.keys(names).forEach(id => { const el = document.getElementById(id); if (el) sio.observe(el); });
   }
