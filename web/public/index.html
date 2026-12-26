@@ -581,6 +581,21 @@ main{overflow-x:clip}
 .f-quip{width:100%;margin:22px 0 24px;padding-top:18px;border-top:1px solid var(--line);font-weight:600;font-size:16.5px;line-height:1.45}
 .f-quip b{display:block;font-weight:600;font-size:14px;color:var(--muted);margin-bottom:2px}
 .f-body .btn{margin-top:auto;padding:11px 20px;font-size:15px}
+.even{margin-top:clamp(56px,7vw,88px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+.even h3{font-family:var(--f-display);font-weight:900;font-size:clamp(28px,3.6vw,46px);line-height:1.04;letter-spacing:-.035em}
+.even h3 .serif{display:block;font-size:1.08em;letter-spacing:-.01em}
+.even > div > p{margin-top:18px;color:#3d3854;font-size:17px;line-height:1.6;max-width:34em}
+.saw{text-align:center}
+.beam{position:relative;display:flex;justify-content:space-between;padding-bottom:12px;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.beam i{position:absolute;left:0;right:0;bottom:0;height:12px;border-radius:999px;background:var(--ink)}
+.saw.l .beam{transform:rotate(-7deg)}
+.saw.r .beam{transform:rotate(7deg)}
+.wt{width:46%;padding:0;border:0;background:none;color:var(--ink);touch-action:manipulation}
+.wt b{display:block;font-size:15px}
+.wt svg{display:block;width:min(100%,128px);height:auto;margin:8px auto 0;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.wt:hover svg{transform:translateY(-5px)}
+.piv{display:block;width:0;height:0;margin:0 auto;border:30px solid transparent;border-top:0;border-bottom:46px solid var(--pink)}
+.saw #sawT{margin:16px auto 0;font-weight:600;font-size:15px}
 .f-tag{margin-top:clamp(56px,7vw,88px);text-align:center;font-family:var(--f-serif);font-style:italic;font-size:clamp(32px,4.4vw,60px);line-height:1.1;text-wrap:balance}
 .f-tag b{font-weight:400;background:linear-gradient(transparent 62%,var(--lemon) 62%);padding:0 .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
@@ -593,7 +608,7 @@ main{overflow-x:clip}
 .o-end{grid-column:1/-1;border-top:3px solid var(--ink);padding-top:clamp(28px,4vw,44px)}
 .o-end p:first-child{font-family:var(--f-display);font-weight:900;font-size:clamp(23px,3vw,40px);line-height:1.15;letter-spacing:-.03em;max-width:24em;text-wrap:balance}
 .o-end .serif{margin-top:18px;font-size:clamp(28px,3vw,42px);line-height:1.1}
-@media (max-width:860px){.duo,.origin .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){.duo,.even,.origin .wrap{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:620px){
   .fcard{box-shadow:5px 6px 0 var(--ink)}
   .f-art,.f-q .f-art{height:auto;flex-direction:column;padding:30px 20px 0;gap:0;--ph:min(56%,190px)}
@@ -1065,9 +1080,9 @@ html.ck-open .fab{opacity:0;pointer-events:none}
         </div>
         <div class="f-body">
           <div class="f-name"><h3>Allan Roy</h3><span class="rank" aria-hidden="true">K<svg viewBox="0 0 100 100"><use href="#sp"/></svg></span></div>
-          <p class="f-role">Founder &amp; Full-Stack Developer</p>
+          <p class="f-role">Founder, Full-Stack Developer &amp; Cybersecurity Student</p>
           <p class="f-hook">The guy who sees a website and immediately thinks, "I could build that. But better."</p>
-          <p class="tx">Allan is the brains behind BET Agency — a developer, designer, problem-solver, and professional enthusiast of turning random ideas into actual products.</p>
+          <p class="tx">Allan is one half of the brains behind BET Agency — a developer, designer, problem-solver, and professional enthusiast of turning random ideas into actual products. A risk taker, too: he picks one plan and gives it everything.</p>
           <p class="tx">From late-night coding sessions to obsessing over tiny UI details nobody asked about, he's always building something. If he's not coding, he's probably planning his next big idea or wondering why something that worked five minutes ago suddenly doesn't.</p>
           <p class="f-quip"><b>His philosophy:</b>Why just have an idea when you can spend 3 AM building it?</p>
           <a class="btn" href="https://www.linkedin.com/in/allanroy10/" target="_blank" rel="noopener" aria-label="Connect with Allan on LinkedIn">Connect on LinkedIn ↗</a>
@@ -1089,14 +1104,29 @@ html.ck-open .fab{opacity:0;pointer-events:none}
         </div>
         <div class="f-body">
           <div class="f-name"><h3>Inguva Chinmaya Bhavana</h3><span class="rank" aria-hidden="true">Q<svg viewBox="0 0 100 100"><use href="#he"/></svg></span></div>
-          <p class="f-role">Co-Founder</p>
+          <p class="f-role">Co-Founder, Developer &amp; Cybersecurity Student</p>
           <p class="f-hook">The official overthinking department of BET Agency.</p>
-          <p class="tx">Bhavana can turn a simple "What should we do next?" into a <span class="nb">47-step</span> thought process, three alternative strategies, and an entirely new business idea.</p>
-          <p class="tx">A thinker, planner, and someone who somehow manages to think about things that haven't even happened yet. She brings fresh perspectives, big ideas, and just the right amount of chaos to the team.</p>
+          <p class="tx">Bhavana is the other half — a developer who can turn a simple "What should we do next?" into a <span class="nb">47-step</span> thought process, three alternative strategies, and an entirely new business idea.</p>
+          <p class="tx">A thinker, planner, and someone who somehow manages to think about things that haven't even happened yet. She brings fresh perspectives, big ideas, and just the right amount of chaos to the team. She's the reason we never run out of plans.</p>
           <p class="f-quip"><b>Her superpower:</b>Finding 100 things to think about in a situation that requires exactly zero.</p>
           <a class="btn" href="https://www.linkedin.com/in/bhavana1700/" target="_blank" rel="noopener" aria-label="Connect with Bhavana on LinkedIn">Connect on LinkedIn ↗</a>
         </div>
       </article>
+    </div>
+    <div class="even">
+      <div>
+        <h3>We both do the work. <span class="serif">We just bet differently.</span></h3>
+        <p>We both develop, we both study cybersecurity, and we take on every project together. Bhavana thinks through everything that could happen, so there's always another plan. Allan takes the risk and goes all in on one. Her plans keep his bets smart, and his bets get her plans moving.</p>
+      </div>
+      <div class="saw" id="saw">
+        <div class="beam">
+          <button type="button" class="wt" data-tip="l"><b>All in on one</b><svg viewBox="0 0 80 62" aria-hidden="true"><g fill="#3B2BFF" stroke="#14111F" stroke-width="3"><rect x="10" y="42" width="60" height="15" rx="7"/><rect x="13" y="27" width="60" height="15" rx="7"/><rect x="8" y="12" width="60" height="15" rx="7"/></g><path d="M24 44v11M40 44v11M56 44v11M27 29v11M43 29v11M59 29v11M22 14v11M38 14v11M54 14v11" stroke="#fff" stroke-width="5"/></svg></button>
+          <button type="button" class="wt" data-tip="r"><b>Plans A to Z</b><svg viewBox="0 0 80 62" aria-hidden="true"><g stroke="#14111F" stroke-width="3" stroke-linejoin="round"><rect x="24" y="6" width="38" height="48" rx="4" transform="rotate(14 43 30)" fill="#22DFA0"/><rect x="20" y="7" width="38" height="48" rx="4" transform="rotate(4 39 31)" fill="#FFE14A"/><rect x="16" y="9" width="38" height="48" rx="4" transform="rotate(-6 35 33)" fill="#fff"/></g><path d="M24 24l20-2M25 33l20-2M26 42l12-1" stroke="#14111F" stroke-width="3" stroke-linecap="round"/></svg></button>
+          <i></i>
+        </div>
+        <span class="piv" aria-hidden="true"></span>
+        <p id="sawT" aria-live="polite">Perfectly balanced. Tap a side.</p>
+      </div>
     </div>
     <p class="f-tag">One builds it. One overthinks it. <b>Together, we make it happen.</b></p>
   </div>
@@ -1112,7 +1142,7 @@ html.ck-open .fab{opacity:0;pointer-events:none}
     <div class="o-tx">
       <p>It started with conversations, random ideas, and the classic school-time question: "What if we actually built something of our own?"</p>
       <p>One idea led to another. Then came the brainstorming, the overthinking, the endless discussions, and eventually the decision to stop just talking about it and start building.</p>
-      <p>Allan brought the development obsession. Bhavana brought the ideas, perspectives, and enough overthinking to keep the entire operation running.</p>
+      <p>We both brought the code. Allan brought the development obsession. Bhavana brought the ideas, perspectives, and enough overthinking to keep the entire operation running.</p>
       <p>Somehow, between all the crazy plans and ambitious conversations, BET Agency happened.</p>
       <p>We're still figuring things out, still experimenting, and definitely still overthinking. But one thing hasn't changed: we love building things that actually mean something.</p>
     </div>
@@ -1569,6 +1599,15 @@ html.ck-open .fab{opacity:0;pointer-events:none}
     if (g === 'think'){ th = (th + 1) % steps.length; thought(); }
     else if (g === 'read') read(open < 0 ? 0 : open);
   });
+
+  /* founders: tip the balance, and it always levels out again */
+  const saw = $('#saw'), sawT = $('#sawT'); let sawTimer = 0;
+  $$('.wt', saw).forEach(b => b.addEventListener('click', () => {
+    const l = b.dataset.tip === 'l'; clearTimeout(sawTimer);
+    saw.classList.toggle('l', l); saw.classList.toggle('r', !l);
+    sawT.textContent = l ? 'Allan went all in. Bhavana has a backup.' : 'Bhavana has another plan. Allan picks one.';
+    sawTimer = setTimeout(() => { saw.classList.remove('l', 'r'); sawT.textContent = 'And we balance out again.'; }, 2000);
+  }));
 
   /* ---------- enquiry window ---------- */
   const modal = $('#enq'), form = $('#enqForm'), fab = $('#fab');
