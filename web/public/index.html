@@ -210,6 +210,11 @@ button.hint:hover b{text-decoration:underline;text-underline-offset:3px}
 .sb-opt small{display:block;font-size:13px;color:rgba(243,240,255,.55);margin-top:2px}
 .sb-opt .tk{margin-left:auto;width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(243,240,255,.35);flex:none;display:grid;place-items:center;font-size:12px;color:transparent;transition:all .2s}
 .sb-opt[aria-pressed="true"] .tk{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.sb-opt.wide,.sb-now{grid-column:1/-1}
+.sb-now{display:flex;align-items:center;gap:14px;padding:16px;border:1px dashed rgba(243,240,255,.22);border-radius:18px}
+.sb-now .dot{flex:none;margin:0 16.5px}
+.sb-now p{font-size:15.5px;color:var(--paper)}
+.sb-now b{display:block;font-weight:500;font-size:13px;color:rgba(243,240,255,.68);margin-bottom:2px}
 .felt{position:relative;border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:16px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#167A55 0%,#0B4A34 70%,#083626 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 30px 60px -30px rgba(0,0,0,.7)}
 .felt::before{content:"";position:absolute;inset:12px;border:1px solid rgba(201,162,92,.5);border-radius:20px;pointer-events:none}
 .felt .fl{font-size:13px;color:rgba(243,240,255,.7);position:relative}
@@ -883,6 +888,8 @@ html.ck-open .fab{opacity:0;pointer-events:none}
         <button type="button" class="sb-opt" aria-pressed="false" data-v="CRM" style="--c:var(--pink)"><span class="mini"></span><span><b>CRM</b><small>Every lead, tracked</small></span><span class="tk">✓</span></button>
         <button type="button" class="sb-opt" aria-pressed="false" data-v="Automation" style="--c:var(--mint)"><span class="mini"></span><span><b>Automation</b><small>Follow-ups on autopilot</small></span><span class="tk">✓</span></button>
         <button type="button" class="sb-opt" aria-pressed="false" data-v="Custom web app" style="--c:#7FB2FF"><span class="mini"></span><span><b>Custom web app</b><small>Portals, bookings, platforms</small></span><span class="tk">✓</span></button>
+        <button type="button" class="sb-opt wide" aria-pressed="false" data-v="Mobile app" style="--c:#7A5CFF"><span class="mini"></span><span><b>Mobile app</b><small>Your business in your customers' pockets</small></span><span class="tk">✓</span></button>
+        <div class="sb-now"><em class="dot"></em><p><b>On the table now</b>We're building an app for Shadow FC.</p></div>
       </div>
       <div class="felt">
         <span class="fl">Your hand</span>
@@ -996,6 +1003,7 @@ html.ck-open .fab{opacity:0;pointer-events:none}
           <button type="button" class="choice" aria-pressed="false" data-v="CRM">CRM</button>
           <button type="button" class="choice" aria-pressed="false" data-v="Automation">Automation</button>
           <button type="button" class="choice" aria-pressed="false" data-v="Custom web app">Custom web app</button>
+          <button type="button" class="choice" aria-pressed="false" data-v="Mobile app">Mobile app</button>
           <button type="button" class="choice" aria-pressed="false" data-v="Not sure yet">Not sure yet</button>
         </div>
       </div>
@@ -1370,6 +1378,7 @@ html.ck-open .fab{opacity:0;pointer-events:none}
     ['Three of a kind', 'A proper growth setup.'],
     ['Four of a kind', 'Your business, mostly on autopilot.'],
     ['Full house', 'Attract, manage and simplify. All in.'],
+    ['Straight flush', 'One chip away from the full hand.'],
     ['Royal flush', 'The full hand. Nothing left on the table.']
   ];
   let shown = 0;
@@ -1379,10 +1388,11 @@ html.ck-open .fab{opacity:0;pointer-events:none}
     pile.innerHTML = '';
     if (!on.length){ pile.innerHTML = '<span class="empty">Your table is empty</span>'; shown = 0; return; }
     let i = 0;
+    const gap = Math.min(9, 160 / (on.length * 3 - 1)); /* keeps a full stack inside the pile */
     on.forEach(o => { for (let k = 0; k < 3; k++, i++){
       const c = document.createElement('i'); c.className = 'pchip';
       c.style.setProperty('--c', getComputedStyle(o).getPropertyValue('--c'));
-      c.style.bottom = (i * 9) + 'px'; c.style.transform = `translateX(${Math.sin(i * 1.7) * 6}px)`;
+      c.style.bottom = (i * gap) + 'px'; c.style.transform = `translateX(${Math.sin(i * 1.7) * 6}px)`;
       if (i < shown) c.style.animation = 'none'; else c.style.animationDelay = ((i - shown) * 50) + 'ms';
       pile.appendChild(c);
     }});
