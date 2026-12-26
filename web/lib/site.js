@@ -2,7 +2,7 @@
 export function siteUrl(req) {
   const env = (process.env.SITE_URL || '').trim().replace(/\/+$/, '');
   if (env) return env;
-  try { return new URL(req.url).origin; } catch { return 'https://betagency.co'; }
+  try { return new URL(req.url).origin; } catch { return 'https://www.betagency.digital'; }
 }
 export const text = (body, type) => new Response(body, {
   headers: { 'Content-Type': `${type}; charset=utf-8`, 'Cache-Control': 'public, max-age=3600' },

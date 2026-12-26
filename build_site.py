@@ -2,7 +2,7 @@
 Usage: python3 build_site.py <preview index.html> <out index.html>"""
 import sys
 src, out = sys.argv[1], sys.argv[2]
-SITE = (sys.argv[3] if len(sys.argv) > 3 else 'https://betagency.co').rstrip('/')
+SITE = (sys.argv[3] if len(sys.argv) > 3 else 'https://www.betagency.digital').rstrip('/')
 import json, re, html as H
 s = open(src, encoding='utf-8').read()
 
