@@ -127,7 +127,7 @@ rep("  $('#copyMail').addEventListener('click', e => {", r'''  $$('a[href^="http
   $$('a[href*="instagram.com"]').forEach(a => a.addEventListener('click', () => track('instagram_click', null, true)));
   $$('[data-enquire]').forEach(b => b.addEventListener('click', () => track('cta_click', { label: (b.getAttribute('aria-label') || b.textContent).replace(/[→↗]/g, '').trim().slice(0, 40) })));
   if ('IntersectionObserver' in window){
-    const names = { hero:'Hero', services:'Services', work:'Work', mani:'What we build', about:'Conversation first', process:'Process', stack:'Stack builder', faq:'FAQ', enquire:'Enquiry band' };
+    const names = { hero:'Hero', services:'Services', work:'Work', mani:'What we build', about:'Conversation first', process:'Process', stack:'Stack builder', faq:'FAQ', enquire:'Enquiry band', founders:'Founders', story:'Our story' };
     const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ track('section_view', { section: names[e.target.id] || e.target.id }, true); sio.unobserve(e.target); } }), { threshold: .35 });
     Object.keys(names).forEach(id => { const el = document.getElementById(id); if (el) sio.observe(el); });
   }
