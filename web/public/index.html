@@ -401,7 +401,7 @@ main{overflow-x:clip}
 .step p{font-size:15px;color:var(--muted)}
 
 /* ---------- CTA BAND ---------- */
-.cta-band{background:var(--pink);color:var(--ink);overflow:hidden}
+.cta-band{background:var(--pink);color:var(--ink);border-top:3px solid var(--ink);overflow:hidden}
 .cta-band .wrap{padding-block:clamp(80px,10vw,132px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:center}
 .cta-band h2{font-family:var(--f-display);font-weight:900;font-size:clamp(40px,6.4vw,92px);line-height:.96;letter-spacing:-.045em}
 .cta-band h2 .serif{display:block;color:var(--white);font-size:1.05em}
@@ -489,6 +489,7 @@ main{overflow-x:clip}
 
 /* ---------- FOUNDERS ---------- */
 .founders{background:var(--paper)}
+.faq + .founders{padding-top:0}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,40px)}
 .fcard{--suit:var(--cobalt);--on:var(--white);display:flex;flex-direction:column;background:var(--white);border:3px solid var(--ink);border-radius:26px;box-shadow:8px 10px 0 var(--ink);overflow:hidden}
 .fcard.f-q{--suit:var(--pink);--on:var(--ink)}
@@ -1042,17 +1043,6 @@ html.ck-open .fab{opacity:0;pointer-events:none}
   </div>
 </section>
 
-<!-- CTA BAND -->
-<section class="cta-band" id="enquire">
-  <div class="wrap">
-    <h2>Got an idea? <span class="serif">Let's bet on it.</span></h2>
-    <div class="side">
-      <p>Seven quick questions, about a minute of your time. We come back with a plan and a quote within one working day.</p>
-      <button type="button" class="btn" data-enquire>Fill your enquiry →</button>
-      <small>No spam. No sales scripts. Just a plan.</small>
-    </div>
-  </div>
-</section>
 <!-- FOUNDERS -->
 <section class="sec founders" id="founders" aria-labelledby="foundersTitle">
   <div class="wrap">
@@ -1144,6 +1134,18 @@ html.ck-open .fab{opacity:0;pointer-events:none}
     <div class="o-end">
       <p>No investors. No master plan. Just two minds, one crazy idea, and the courage to start.</p>
       <p class="serif">And honestly? We're just getting started.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band" id="enquire">
+  <div class="wrap">
+    <h2>Got an idea? <span class="serif">Let's bet on it.</span></h2>
+    <div class="side">
+      <p>Seven quick questions, about a minute of your time. We come back with a plan and a quote within one working day.</p>
+      <button type="button" class="btn" data-enquire>Fill your enquiry →</button>
+      <small>No spam. No sales scripts. Just a plan.</small>
     </div>
   </div>
 </section>
